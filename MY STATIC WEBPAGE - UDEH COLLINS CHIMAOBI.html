@@ -1,0 +1,149 @@
+<!-- Task 1 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collins Udeh - INS205 ASSESSMENT WEBPAGE</title>
+
+</head>
+<body><div class="container">
+        <h1 id="first_h1">MY STATIC WEBPAGE</h1>
+<!-- Task2 -->
+        <!-- About me Section -->
+        <section id="section-1">
+            <h1>About me</h1>
+            <hr>
+            <h3>Computer Science Student | 200 Level</h3>
+            <p>Hello, I am <b>Collins Udeh</b>, a 200 Level student in the Department of Computer Science at the University of Jos. My matriculation number is <b>UJ/2024/NS/0453</b>.</p>
+            <p>I am an aspiring software engineer and my primary focus is backend development.
+                I have foundational knowledge in HTML, CSS, JavaScript, Python, and C++. 
+                I have mastered core syntax and programming keywords in python and c++
+                and I am currently transitioning toward building
+                real world backend projects so i can become excellently proficient.
+            
+        </section>
+
+        <!-- About the page Section -->
+                <section id="section-2">
+            <h1>About the page</h1>
+            <hr>
+            <p>This page was designed to introduce myself and provide details about my academic information, as instructed by my course lecturer as my <b>INS205</b> assessment.</p>
+        </section>
+        <section id="section-3">
+            <h1>Contact information</h1>
+            <hr>
+            <h3>My contact</h3>
+            <p>You can contact me via my school email address at <b>2024ns0453@unijos.edu.ng</b> by clicking the button below</p>
+            
+            <!-- mailto link containing the button -->
+            <a href="mailto:2024ns0453@unijos.edu.ng" class="email-link">
+                <button id="send-btn">Send Email</button>
+            </a>
+        </section>
+
+    </div>
+
+    <style>
+        /* Heading style */
+        #first_h1{
+            text-align: center;
+        }
+        /* Body style */
+        body {
+            background-color: white;
+            font-family: HELVETICA;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* the container is centered and i set the max-width to 600px to moderate eye stretching */
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        /* style for aall the sections */
+        section {
+            background-color: white;
+            border: 1px solid blueviolet;
+            /* I used the same colour of the button for a uniform look */
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 0px 5px black;
+        }
+
+        /* Heading styles for h1 and h3 */
+        h1 {
+            color: BLUEVIOLET;
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            color: gray;
+            font-size: 16px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            
+        }
+
+        /* Horizontal Line STyle */
+        hr {
+            border: 0;
+            border-top: 1px solid lightgray;
+            margin-bottom: 15px;
+        }
+
+        /* Paragraph Formating */
+        p {
+            color: black;
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+
+        #send-btn {
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #send-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+
+<!-- Task3 -->
+    <script>
+        const matric = "UJ/2024/NS/0453"; // <-- I changed the former value to my mat no.
+
+	/* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */ 
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toUpperCase();
+
+        // Map the hash to a hue value between 0 and 359 degrees
+        const hue = hashString(normalised) % 360;
+
+        // Build an HSL colour: fixed saturation & lightness, varying hue
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById("send-btn").style.background = buttonColour;
+    </script>
+</body>
+</html>
